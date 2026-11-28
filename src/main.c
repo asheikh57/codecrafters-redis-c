@@ -118,7 +118,7 @@ int main() {
 				   return 1;
 			   }
 
-			   printf("Client %d connected\n", n); 
+			   printf("Client %d connected\n", client_fd); 
 
 		   } else {
 			   client_fd = events[n].data.fd;
