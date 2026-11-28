@@ -78,24 +78,6 @@ int main() {
 		return 1;
 	}
     
-	/* TODO: potentially remove if epoll takes care of logic away in main loop
-	printf("Waiting for a client to connect...\n");
-	client_addr_len = (socklen_t) sizeof(client_addr);
-       
-	
-	// potential TODO: remove this and replace it with epolling logic
-	int client_fd = accept(
-		server_fd, 
-		(struct sockaddr *) &client_addr,
-		&client_addr_len
-	);
-
-	if (client_fd == -1) {
-		printf("Accept failed: %s \n", strerror(errno));
-		return 1;
-	}
-	printf("Client connected\n");
-    */
 	const char * response = "+PONG\r\n";
 	// buffer to receieve incoming client input
 	char buf[1024];
@@ -139,7 +121,6 @@ int main() {
 			   printf("Client %d connected\n", n); 
 
 		   } else {
-			   // TODO: handle registered clients
 			   client_fd = events[n].data.fd;
 			   ssize_t bytes_read = recv(client_fd, buf, sizeof(buf), 0);
 			   if (bytes_read < 0) {
@@ -153,37 +134,8 @@ int main() {
 		   }
 
 		}
-/* 
-		ssize_t bytes_read = recv(client_fd, buf, sizeof(buf), 0);
-		
-		if (bytes_read < 0) {
-            printf("Receive failed: %s \n", strerror(errno));
-			return 1;
-		} else if(bytes_read == 0) {
-			printf("Client closed the connection.\n");
-
-			if (listen(server_fd, connection_backlog) != 0) {
-				printf("Listen failed: %s \n", strerror(errno));
-				return 1;
-			}
-	
-			client_fd = accept(
-				server_fd, 
-				(struct sockaddr *) &client_addr,
-				&client_addr_len
-			);
-			
-			if (client_fd == -1) {
-				printf("Accept failed: %s \n", strerror(errno));
-				close(server_fd);
-				return 1;
-		    } else {
-				printf("Client Connected\n");
-			}
-	    } else if (send(client_fd, response, strlen(response), 0) < 0) {
-		    printf("Pong failed: %s \n", strerror(errno));
-		} */
 	}
+
 	close(server_fd);
 
 	return 0;
